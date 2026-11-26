@@ -8,6 +8,10 @@ This repository began as a collection of fonts, keyboards, translators, ciphers,
 
 It is not a single-purpose software package. It is an accretive studio and public archive containing essays, research notes, software experiments, visual works, recordings, source material, demonstrations, and unfinished investigations. Some projects remain active here; others are complete, historical, or continued in separate repositories.
 
+[The Ecology of Neoteny](https://standardgalactic.github.io/alphabet/The_Ecology_of_Neoteny.pdf)
+
+* [Why Adult Curiosity Needs Protected Time](https://standardgalactic.github.io/alphabet/ecology-of-neoteny-oscilloscope.html)
+
 ## Start here
 
 - [Constraint and Displacement](Analysis/README.md)

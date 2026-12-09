@@ -1,5 +1,9 @@
 # Epistemology
 
+[Metaphysical Overdraft](https://standardgalactic.github.io/alphabet/epistemology/metaphysical-overdraft.pdf)
+
+* [Why a Convincing Performance Settles Nothing](https://standardgalactic.github.io/alphabet/epistemology/metaphysical-overdraft-oscilloscope.html)
+
 [The Collapse of Epistemic Coherence](https://standardgalactic.github.io/alphabet/epistemology/collapse-of-epistemic-coherence.pdf)
 
 * [Synthetic Rigor](https://standardgalactic.github.io/alphabet/epistemology/Synthetic_Rigor.pdf) — *Notes*

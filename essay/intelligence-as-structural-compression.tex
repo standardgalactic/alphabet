@@ -1,0 +1,352 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\linespread{1.08}
+\setlength{\emergencystretch}{2em}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Ahash}{\widehat{A}_{\mathrm{hash}}}
+
+\title{Intelligence as Structural Compression:\\Construction Cost, Reuse, and Recovery in Generated Systems}
+\author{Flyxion}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Structural compression is the hypothesis that some forms of intelligence consist in acquiring reusable organization that preserves the distinctions needed for continued action while lowering the cost of constructing and repairing that organization. A construction cost with free reuse is a compression measure of the same family as description length, and critics of assembly theory are correct on that point. The remaining question is empirical: whether a profile of structural quantities predicts the capacity of a system to retain and restore function under damage better than its size and the length of its compressed description. A testbed of generated Boolean circuit systems is used to examine that question, with sharing, identical duplication, reserve implementations, recruitment of reserves, and the independence of reserves from a common vulnerability varied separately. Assembly cost is blind to sharing, which appears instead in a trace-based reuse estimator and in a reduction of repair cost by a factor of 3.6. Identical duplication raises retention under random lesions and leaves retention under whole-type lesions unchanged. Reserve implementations are useful only when they are recruited and when they do not depend on the same gate types as the primary, so that a plain count of alternatives misleads. In a population of 1500 generated systems, linear models built from size, description length, and depth explain at most 0.18 of held-out variance in any outcome, while linear models that add a support-aware degeneracy estimator reach 0.51 for type-lesion retention and 0.61 for repair cost, and recovery coherence estimated from single lesions reaches 0.39 for random-lesion retention. The advantage over the baseline models is between 0.34 and 0.62 in held-out variance, with bootstrap intervals that exclude zero, under random folds, under withholding of whole design configurations, and under withholding of a whole family of motif functions, although absolute values fall when configurations are withheld. Two candidate scalar indices that discount assembly cost by reuse, parallelism, and degeneracy do not track any outcome consistently. The results describe the performance of specified linear predictors in a testbed that contains no learning and no transfer and whose estimators share a source with its outcomes. They bear on what structural estimators can and cannot detect, not on how much information size and description length carry in general, and not on the recognition of minds.
+\end{abstract}
+
+\vspace{1.4em}
+\noindent\textbf{Keywords:} structural compression, assembly cost, reuse, degeneracy, intervention, recovery
+
+\newpage
+
+\section{Structural Compression as a Hypothesis about Intelligence}
+
+A system may produce an elaborate object without learning anything, sustain a stable configuration without understanding it, or repeat a useful routine without having acquired a transferable procedure. A system may also improve its organization while reducing the number of distinct constructions it needs. Any account that connects intelligence to compression has to separate three things that are easily run together: the complexity of a product, the organization of the producer, and the evidence through which an observer attributes a capacity to the producer. A complicated artifact shows that something constructed it. It does not show that the bearer of the artifact is the constructor, that the constructor can repair it, or that the constructor could build a different artifact under changed circumstances.
+
+The hypothesis examined here is that a recognizable portion of what is called intelligence is the acquisition of reusable constraints that widen the range of appropriate continuations at an affordable cost. Compression in this sense is not a reduction in size as such. A reduction that destroys the distinctions needed for action, explanation, or correction is a loss of capacity. An expansion that exposes a hidden dependency so that it can be shared may improve compression even though the representation grows. What distinguishes successful structural compression is that the reorganized system still supports the continuations that matter, can be repaired when damaged, and does so at lower total cost than a system that stores each case separately.
+
+Stated this way the hypothesis makes a claim that can fail. If structural compression is a real organizational property and not a restatement of size, then quantities that describe how a system is organized, namely how its parts are shared among uses, how many structurally distinct parts can perform the same function, how widely the effects of damage spread, and how much it costs to rebuild what is lost, should predict how the system behaves under damage better than the number of its parts and the length of its compressed description. The claim is narrow and it is testable. It does not say that any such quantity measures intelligence, consciousness, or the worth of a system, and it does not say that unfamiliar systems are mindless until a chosen statistic is high. Failure to observe a capacity and evidence that the capacity is absent are different epistemic situations, and a measure that cannot tell them apart should not be used to settle either.
+
+A family of generated systems in which each organizational factor can be manipulated separately makes the claim concrete. The failures of the estimators in such a family are as informative as the successes, because they show which interventions an assessment must include before an estimator can be trusted.
+
+\section{Assembly Cost, Description Length, and the Objection from Compression}
+
+Assembly theory measures the complexity of an object by the minimum number of joining operations required to construct it from basic building blocks when intermediate products, once built, may be reused at no further cost \cite{sharma2023}. The measure is operational and historical in motivation: two objects with the same size can differ in assembly cost because one contains repeated substructure that is built once and the other does not. The construct has been criticized from several directions. Uthamacumaran and colleagues argue that the assembly pathway method is an encoding scheme of the kind used by statistical compression algorithms and that it performs comparably to simple coding schemes on the data used to support it \cite{uthamacumaran2024}. Abrahão and colleagues argue that the index is an approximation to algorithmic complexity bounded by Lempel and Ziv style compression and that it does not by itself explain selection or evolution \cite{abrahao2024}. Jaeger concludes that the theory has merit but is not as novel as claimed \cite{jaeger2024}. Hazen and colleagues report abiotic mineral subunits whose computed indices exceed a proposed threshold for biosignatures, a result that Walker and colleagues dispute on the grounds that the threshold applies to experimentally measured molecules \cite{hazen2024,walker2024}.
+
+The part of this criticism that bears on the present proposal is correct. A minimum construction cost with free reuse is a compression measure. It rewards repetition, it can be approximated by dictionary coders, and it is a member of the family that includes description length \cite{ziv1977,li2019}. A theory of intelligence that relied on assembly cost as a distinct kind of quantity would have to show what it adds, and the burden would be heavy. The present account makes a weaker and different claim. Assembly cost, description length, and size describe a representation. Capacity under damage depends on properties of the system that the representation does not fix, such as whether repeated structure is physically shared or merely repeated, whether alternative implementations exist, whether they are recruited, and whether they depend on the same vulnerable support. The empirical question is therefore whether estimators of those further properties explain outcomes that representation-level measures leave unexplained. If they do not, structural compression adds nothing to the theory of compression. If they do, it identifies a property that compression statistics alone do not capture.
+
+Two other bodies of work bear on the proposal. Ma, Tsao, and Shum propose parsimony, the discovery of low-dimensional structure, and self-consistency, the ability of an internal model to maintain agreement with the world through closed-loop correction, as principles governing intelligent systems \cite{ma2022}. Structural compression corresponds to parsimony in the sense used here and recovery corresponds to self-consistency, with the difference that recovery is measured by intervention on the system and not by agreement between a model and its data. Levin's framework for recognizing cognition in unconventional substrates identifies capacities through competence in the face of intervention \cite{levin2022}, and the interventions used below are in that spirit. The proposal here is not a substitute for intervention-based assessment. It asks what structural quantities can be expected to forecast, and what an intervention must cover before the forecast is trustworthy.
+
+\section{Formal Framework}
+
+\subsection{Protocols}
+
+Every quantity below is defined relative to an assessment protocol. A protocol fixes the boundary of the system, the grammar of admissible constructions and their costs, the task family and its evaluation distribution, the family of interventions, the observation horizon, and the convention for accounting resources.
+
+\begin{definition}[Assessment protocol]
+An assessment protocol is a tuple $\Pi=(B,\mathcal G,\mathcal T,\nu,\mathcal I,\tau,\mathcal R)$ in which $B$ specifies which components, stores, and supports belong to the assessed system, $\mathcal G$ is a construction grammar with a cost convention, $\mathcal T$ is a family of tasks with evaluation distribution $\nu$, $\mathcal I$ is a family of interventions, $\tau$ is an observation horizon, and $\mathcal R$ is a resource accounting convention.
+\end{definition}
+
+The protocol is part of the measurement. A boundary that places a memory outside the system produces different estimates from one that places it inside, and an intervention family that lesions single components cannot reveal vulnerabilities that are shared among components. Unless otherwise stated, quantities are conditional on a fixed protocol even where the subscript is suppressed.
+
+\subsection{Construction cost, work, and depth}
+
+\begin{definition}[Construction cost]
+Let $\mathcal H_{\mathcal G}(y)$ be the nonempty set of finite admissible construction histories that produce a target $y$ under grammar $\mathcal G$, and let $N(h)$ be the number of charged operations in history $h$. The construction cost of $y$ is
+\[
+A_{\mathcal G}(y)=\min_{h\in\mathcal H_{\mathcal G}(y)}N(h).
+\]
+The grammar specifies available primitives, the reuse permitted among intermediate products, and the charge for copying.
+\end{definition}
+
+The construction cost is a minimum count of operations, not a critical-path depth. For a construction history represented as a dependency graph with positive unit charges, let $W(h)$ denote total charged work and $L(h)$ the longest chain of charged dependencies. Then $L(h)\le W(h)$, and two histories with equal work can have different depths. The two quantities must be kept apart, because the ratio $W/L$ bounds the speedup obtainable by executing independent operations concurrently, while $A$ concerns the cheapest construction regardless of schedule. A realized construction history supplies an upper bound on $A$ and nothing more. It need not be minimal, and a complicated product does not show that its present bearer built it.
+
+Exact minimization over a grammar is generally intractable, so estimates are reported as upper bounds from a stated procedure, and an estimator that is exact only under a particular grammar receives its own symbol and a statement of that grammar. Sharing within the minimum is already credited by $A$, since an intermediate product built once and used many times is charged once. This has a consequence that matters below. A measure that credits reuse inside construction cannot also use the amount of reuse as an independent explanatory factor without counting the same economy twice, and the quantities discussed here are accordingly separated into those that describe the cost of construction and those that describe how a built system is organized and exercised.
+
+\subsection{The structural profile and scalar discounts}
+
+Five quantities describe a system under a protocol. Construction cost $A$ has been defined. Reuse $R$ measures how widely built components are invoked across the tasks of the protocol. Parallelism $P$ measures the independence available in the construction or operation. Degeneracy $D$ measures the availability of structurally distinct components able to perform the same role, in contrast to identical duplication \cite{edelman2001}. Coherence $C$ measures the extent to which required relations among parts are preserved or restored after intervention. The profile is the vector $\mathbf s_\Pi(x)=(A,R,P,D,C)$ together with measured outcomes, and it is a vector because aggregation into one number discards information about which factor differs.
+
+A single scalar is nevertheless the natural thing to try, and two forms deserve explicit examination. Let $A\ge 0$, $R,P,D\ge 1$, and $0\le C\le 1$, where $D$ is the count estimator defined below, and for an exponent $\eta>0$ define
+\begin{equation}
+E_\eta(x)=\frac{A(x)\,C(x)}{[R(x)\,P(x)\,D(x)]^{\eta}} ,
+\label{eq:family}
+\end{equation}
+so that $E_1$ is the product discount and $E_{1/3}$ the geometric-mean discount. These are discount models: holding the other quantities fixed, increasing reuse, parallelism, or degeneracy lowers $E_\eta$. They cannot simultaneously be described as measures that reward every increase in those factors. Their logarithmic sensitivities are $\partial\log E_\eta/\partial\log A=\partial\log E_\eta/\partial\log C=1$ and $\partial\log E_\eta/\partial\log R=\partial\log E_\eta/\partial\log P=\partial\log E_\eta/\partial\log D=-\eta$. Because the three denominator factors enter only through their product, the scalar cannot identify them individually: triples $(4,1,1)$ and $(1,2,2)$ yield the same value. On a set of triples with fixed sum, equality of the factors maximizes the product and therefore minimizes $E_\eta$, so the form does not enforce balance among the factors, and on a set with fixed product it is constant. These statements are proved in Appendix~A. A scalar of this form may still be useful as a burden statistic, and whether it tracks any outcome is an empirical matter that is examined in the results.
+
+\subsection{Estimators}
+
+Reuse is estimated from an evaluation trace. If the tasks of the protocol invoke $n$ components in total, counting a component once for each task that invokes it, and $m\ge 1$ distinct components in all, then $R=n/m\ge 1$. This quantity measures repetition within the chosen trace, so the number of tasks must be held fixed when systems are compared, and it is distinct from reuse that was already credited in $A$. Parallelism is estimated from the dependency graph as $P=W/L\ge 1$. The reciprocal $L/W$ is a sequential fraction, and placing it in a denominator would reverse the intended direction. Neither quantity guarantees actual speedup, because processors, communication, and scheduling intervene.
+
+Construction cost is estimated in the testbed by structural hashing. For a circuit given as a directed acyclic graph of gates, $\Ahash$ is the number of distinct gate expressions, where two gates are the same expression when they have the same type and the same canonical inputs, with the inputs of commutative gates ordered. Under the grammar whose only charged operation applies a gate to existing expressions, with every expression reusable at no cost, each distinct expression requires one operation at its own root and no other operation can produce it, so $\Ahash$ equals the construction cost $A_{\mathcal G}$ of the circuit taken as a structure, meaning the set of all its gate expressions. It is an upper bound on the construction cost of the function the circuit computes, and a strict one whenever a cheaper circuit computes the same function. In particular a system that carries reserve implementations of a motif is charged for them, although the function they compute could be built for the price of the primary alone. $\Ahash$ is not a minimum over functionally equivalent implementations, and the testbed does not estimate that minimum. Degeneracy has two estimators with different domains. The count estimator is the average, over consumers of a component role, of the number of structurally distinct implementations reachable by that consumer, so that $D\ge 1$ whenever every consumer has an implementation, and it is the estimator used in $E_\eta$. Counts do not establish substitutability, since two alternatives can depend on the same vulnerable support and an available alternative may not be recruited when needed. A support-aware estimator therefore takes, for each consumer, the minimum over gate types of the number of reachable implementations that avoid that type, which is the number of alternatives that survive the worst whole-type failure. Its domain is the nonnegative integers averaged over consumers, and it equals zero whenever some gate type is used by every implementation reachable by a consumer, as it does for every system without reserves, so it cannot be inserted into $E_\eta$ without a shift that would itself be an arbitrary modeling choice. Coherence is estimated by recovery: the expected fraction of declared system-level constraints that hold after an intervention drawn from the intervention family, with recovery mechanisms allowed to act. A propagation estimator, one minus the average fraction of components affected by a local intervention, is also computed for comparison. A disconnected collection of inert components shows almost no propagation and no useful function, and a coordinated adaptive system may need widespread change to correct a local error, so propagation containment cannot be sufficient for coherence.
+
+\subsection{What a compression must preserve}
+
+Structural compression requires an account of what is preserved. Let $s$ be a representation, $q$ a query drawn from a fixed distribution $\nu$, and $P_s(\cdot\mid q)$ the predictive distribution that $s$ induces. Distortion is
+\[
+\mathcal D(s,s')=\E_{q\sim\nu}\left[D_{\mathrm{KL}}\big(P_s(\cdot\mid q)\,\Vert\,P_{s'}(\cdot\mid q)\big)\right],
+\]
+which is finite only when $P_{s'}$ assigns positive probability wherever $P_s$ does. A compression is acceptable when distortion stays within a tolerance on the queries that matter, and the choice of $\nu$ is a modeling decision that arbitrary representations do not supply. Fidelity to a source is not correctness. A faithful summary can retain an error, so correction must compare predictions against evidence independent of the source.
+
+The circuits in the testbed make deterministic predictions, and for deterministic predictions that disagree the divergence is infinite, so the fraction of failed tasks is not an instance of $\mathcal D$. It is reported instead as a bounded loss. For a query $q$ with specified answer $y_q$, let $\ell(s;q)=\mathbf 1[\hat y_s(q)\ne y_q]$, and let the task loss be $\E_{q\sim\nu}\,\ell(s;q)\in[0,1]$. Distortion and loss can be connected through an explicit probabilistic model. If every binary prediction is softened symmetrically, so that a deterministic answer $b$ becomes the distribution that puts mass $1-\varepsilon$ on $b$ and $\varepsilon$ on the other value for some $0<\varepsilon<\tfrac12$, then the divergence between the softened predictions of two systems equals $\kappa_\varepsilon=(1-2\varepsilon)\ln\frac{1-\varepsilon}{\varepsilon}$ when they disagree and zero when they agree. The expected divergence is therefore $\kappa_\varepsilon$ times the disagreement probability, finite and proportional to the bounded loss. The conclusions below use the bounded loss and do not depend on the choice of $\varepsilon$.
+
+\section{A Testbed of Generated Systems}
+
+\subsection{Tasks and implementations}
+
+A system serves a family of tasks over six Boolean input bits. The elementary unit is a motif: one of the ten two-input Boolean functions that depend on both of their inputs, applied to an ordered pair of the six input bits. Each system has eight motifs. A task is a pair of distinct motifs, fourteen tasks are drawn per system, and a task is retained when both of its motif outputs agree with the specified functions on all 64 input combinations, and a task that disagrees on any combination counts as failed. The combining of the two outputs into a task result lies outside the system boundary and is not subject to damage, so a task fails only when one of its motifs fails.
+
+A motif is realized by an implementation, an expression tree of at most three gates drawn from AND, OR, XOR, NAND, NOR, and NOT. All trees up to that size were enumerated, and each of the ten functions has between 13 and 62 implementations. The primary implementation of a motif is the smallest. Up to two reserve implementations are chosen greedily among the remaining ones. In the diverse setting a reserve is chosen to minimize its largest overlap with the gate types of the implementations already chosen, measured by the Jaccard index of the sets of gate types. In the overlapping setting it is chosen to maximize that overlap. Reserves are therefore always structurally distinct trees, but under the overlapping setting they rely on the same gate types as the primary and share its vulnerability to a whole-type failure. Every intact implementation was verified, by simulating all 64 input combinations, to compute its motif.
+
+An instance of a motif is a set of implementations, each with $u$ identical copies, so that identical duplication is distinguished from structural alternatives. A consumer, meaning one of the two motif slots of a task, connects to a shared instance of the motif with probability $s$, where all consumers of that motif use the same physical gates, and otherwise to a private instance with its own physical gates. An instance carries reserve implementations with probability $q$ and only its primary implementation otherwise. Recruitment is a property of the system: when it is enabled a consumer uses the first intact copy in a fixed preference order from primary to reserves, and when it is disabled the consumer uses only the first copy of the primary and reserves are never used.
+
+\subsection{Estimators and outcomes}
+
+The physical size $N$ is the number of gates. The construction cost estimate $\Ahash$ is the number of distinct gates under structural hashing, as defined above, so that identical private copies cost nothing beyond the first. Because it counts the system as a structure, reserve implementations add to it. The description length $Z$ is the compressed size in bytes, at the highest zlib level, of a listing of the gates with references written as relative offsets, so that identical copies produce identical text. This is a strong representation-level baseline built on dictionary compression \cite{ziv1977}. The depth $L$ is the longest chain of gates, and $P=N/L$. The reuse estimate $R$ is computed from the trace of the fourteen tasks as above. The degeneracy estimates $D$ and $D_{\mathrm{sup}}$ are the count and support-aware estimators defined above, averaged over the twenty-eight consumer slots. The recovery coherence $C_{\mathrm{rec}}$ is the mean task retention over all single-gate lesions, one per gate, under the structural lesion semantics described below. The propagation coherence $C_{\mathrm{prop}}$ is one minus the mean fraction of gates downstream of the lesioned gate, counting the gate itself. The scalar discounts $E_1$ and $E_{1/3}$ use $\Ahash$ in place of $A$, together with $C_{\mathrm{rec}}$ and the count estimator $D$.
+
+Outcomes are measured under intervention families that differ from the one used to estimate $C_{\mathrm{rec}}$. Random-lesion retention is the mean fraction of tasks retained after $15\%$ of the gates, rounded and at least one, are lesioned uniformly at random, averaged over 60 draws. Type-lesion retention is the mean task retention over the six gate types when every gate of a type fails. Repair cost is the mean, over the six types, of the number of gates needed to rebuild every instance that no longer functions under the system's own recruitment rule, where each such instance is rebuilt with the smallest implementation that avoids the failed type, so that an instance shared by many consumers is rebuilt once and a private instance is rebuilt for its single consumer. A penalty of four gates is charged if no implementation avoids the type, which never occurred, since every function has an implementation avoiding each type.
+
+Two lesion semantics were implemented and the intervention families above were run under both. Under the structural semantics, which produce the primary results, a lesion marks a set of gates as failed, an implementation copy is deemed intact when none of its gates is in that set, and a deemed-intact copy computes its motif because every copy was verified before damage. Recruitment then selects the first deemed-intact copy, which presupposes that the system knows which gates have failed. Under the behavioral semantics a lesioned gate is stuck at output zero, every damaged circuit is evaluated on all 64 input combinations, and a copy is correct when its output column equals the specified column, so that a fault that is redundant or masked does not count as a failure. Recruitment under these semantics tests each copy against the full specified truth table and uses the first copy that passes, which presupposes that the system holds the specification and can compare against it. Neither version charges for detecting failure or for testing, and in both the detector is an oracle. Repair cost is evaluated under either semantics from the set of instances that are not functional at the end of recruitment.
+
+
+\subsection{Designs}
+
+Two designs were used. The canonical design fixes the parameters of eight working systems and two controls and averages the estimators and outcomes over 40 generated instances each, which differ in the choice of motifs, tasks, and consumer assignments. The two controls are a random circuit with the same number of gates as the shared system with diverse reserves, which computes none of the tasks, and a disconnected system with the same structure as that system but with every task readout severed. The population design draws 1500 systems with $s$ and $q$ uniform on the unit interval, $u$ uniform on $\{1,2,3\}$, recruitment enabled with probability $0.7$, and the overlapping setting with probability $0.5$. The population analysis reports Spearman rank correlations and the held-out coefficient of determination of ordinary least squares models with standardized features. Three validation schemes were used. In the first the 1500 systems are split at random into five folds, and the value reported is the mean over twenty repetitions. In the second whole design configurations are withheld: the twelve combinations of copy count, recruitment, and overlapping setting define groups, and each group is predicted by a model fitted to the other eleven. In the third a family of motif functions is withheld: a separate population of 1500 systems draws all eight motifs of a system from one of two disjoint halves of the ten eligible functions, the halves being alternate functions in order of truth table, and each half is predicted by a model fitted to the other. The validation sets in the second and third schemes therefore differ from their training sets in design or in the functions computed, though not in the task grammar or the gate set. Uncertainty is reported as a 95 percent percentile interval from 1000 bootstrap resamples of the systems, applied to the held-out predictions, including the paired difference between a profile model and the baseline model on the same resample. These intervals reflect sampling of systems from the generator and do not reflect uncertainty in the choice of generator. A second population of 1500 systems with a different seed was run as a replicate, and no cell of the first cross-validation table differed between the two populations by more than $0.06$. The point estimates of the held-out analyses with grouped validation differed by up to $0.09$, and for some cells the replicate lies outside the interval of the first population, so the bootstrap intervals understate the variation between independently drawn populations and are best read as lower bounds on the uncertainty. In the replicate the profile advantage lies between $0.25$ and $0.55$ under all three schemes and every interval excludes zero.
+
+The generator, the estimators, and the analysis are contained in one Python script that uses only the standard library and numpy. The canonical design uses generator seeds 100 to 139, the population uses seed 2026 with the function-family population drawn from seed 2027, and the replicate uses seed 4051. Rerunning the script with these seeds reproduces the stored output file byte for byte, and the output file contains every number reported in the tables and the text.
+
+\section{Results}
+
+\subsection{Canonical systems}
+
+Table~\ref{tab:struct} reports the structural estimators and Table~\ref{tab:outcomes} the coherence estimators and outcomes.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+System & $N$ & $\Ahash$ & $Z$ & $R$ & $D$ & $D_{\mathrm{sup}}$ \\
+\midrule
+Shared, no reserve & 11.78 & 10.95 & 67.65 & 3.58 & 1.00 & 0.00 \\
+Private copies & 42.02 & 10.95 & 101.20 & 1.00 & 1.00 & 0.00 \\
+Private, identical duplicate & 84.05 & 10.95 & 117.85 & 1.00 & 1.00 & 0.00 \\
+Shared, identical duplicate & 23.55 & 10.95 & 78.10 & 3.58 & 1.00 & 0.00 \\
+Shared, diverse reserve & 50.62 & 44.80 & 158.93 & 3.58 & 3.00 & 1.80 \\
+Shared, overlapping reserve & 52.40 & 37.75 & 132.35 & 3.58 & 3.00 & 0.00 \\
+Shared, diverse reserve, not recruited & 50.62 & 44.80 & 158.93 & 3.58 & 3.00 & 1.80 \\
+Private, diverse reserve & 181.70 & 44.80 & 204.60 & 1.00 & 3.00 & 1.80 \\
+Random circuit, matched size & 50.62 & 49.35 & 225.12 & 1.00 & 1.00 & 0.00 \\
+Disconnected, matched structure & 50.62 & 44.80 & 158.93 & 1.00 & 3.00 & 1.80 \\
+\bottomrule
+\end{tabular}
+\caption{Structural estimators for canonical systems, averaged over 40 generated instances. $N$ is gate count, $\Ahash$ the construction cost estimate under structural hashing, $Z$ compressed description length in bytes, $R$ trace reuse, $D$ the count of distinct reachable implementations, and $D_{\mathrm{sup}}$ the support-aware count. The disconnected system is not invoked by any task, so $R$ is set to one.}
+\label{tab:struct}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+System & $C_{\mathrm{rec}}$ & $C_{\mathrm{prop}}$ & Random & Type & Repair & $E_1$ & $E_{1/3}$ \\
+\midrule
+Shared, no reserve & 0.74 & 0.89 & 0.56 & 0.64 & 3.77 & 0.39 & 2.96 \\
+Private copies & 0.93 & 0.97 & 0.61 & 0.64 & 13.40 & 0.49 & 3.68 \\
+Private, identical duplicate & 1.00 & 0.98 & 0.91 & 0.64 & 13.40 & 0.26 & 3.15 \\
+Shared, identical duplicate & 1.00 & 0.94 & 0.92 & 0.64 & 3.77 & 0.26 & 3.15 \\
+Shared, diverse reserve & 1.00 & 0.97 & 0.96 & 1.00 & 0.00 & 0.25 & 7.89 \\
+Shared, overlapping reserve & 1.00 & 0.97 & 0.96 & 0.64 & 3.77 & 0.20 & 6.61 \\
+Shared, diverse reserve, not recruited & 0.94 & 0.97 & 0.60 & 0.64 & 3.77 & 0.23 & 7.42 \\
+Private, diverse reserve & 1.00 & 0.99 & 0.96 & 1.00 & 0.00 & 0.24 & 7.86 \\
+Random circuit, matched size & 0.00 & 0.90 & 0.00 & 0.00 & n/a & n/a & n/a \\
+Disconnected, matched structure & 0.00 & 0.97 & 0.00 & 0.00 & n/a & n/a & n/a \\
+\bottomrule
+\end{tabular}
+\caption{Coherence estimators, outcomes, and scalar discounts for canonical systems. $C_{\mathrm{rec}}$ and $C_{\mathrm{prop}}$ are the recovery and propagation coherences estimated from single-gate lesions. Random is retention after random lesions of $15\%$ of the gates, Type is retention after whole-type lesions, and Repair is the mean number of gates needed to restore all tasks after a type lesion. Repair cost and the scalars are not defined for the controls.}
+\label{tab:outcomes}
+\end{table}
+
+First, the hashed construction cost does not see sharing. The shared and private systems without reserves have the same construction cost, 10.95, because hashing credits identical private copies, yet they differ by a factor of 3.6 in repair cost, 3.77 against 13.40, since a shared instance is rebuilt once for all of its consumers while each private instance must be rebuilt for its own. The reuse estimator separates them, 3.58 against 1.00, and the compressed description length separates them only partially, 67.65 against 101.20, which is a difference in physical size that identical private copies produce. The economy of sharing is real and appears in the cost of recovery, and it is invisible to the one quantity that is meant to measure construction under reuse. The hashed cost does reflect reserves, which it charges as additional structure, so that it rises from 10.95 to 44.80 when diverse reserves are added although the function computed is unchanged. A cost is also visible in the other direction: shared systems retain fewer tasks under small single-gate lesions, $C_{\mathrm{rec}}$ of 0.74 against 0.93, because one gate failing in a shared instance removes every task that uses it. Sharing concentrates fragility while lowering repair cost.
+
+Second, identical duplication and structural alternatives are different things. Doubling every instance leaves $\Ahash$ at 10.95, doubles the gate count, and raises random-lesion retention from 0.56 to 0.92 for shared systems and from 0.61 to 0.91 for private systems. It leaves type-lesion retention at 0.64 and repair cost at 3.77 for shared systems and 13.40 for private systems, because a whole-type failure removes every copy of an implementation together. Duplication is redundancy against independent failure and offers nothing against a common vulnerability.
+
+Third, alternatives help only when they are independent of the primary. The diverse and overlapping reserve systems have the same count of three reachable implementations, so $D=3.00$ in both, the same random-lesion retention of 0.96, and the same shared structure. Under type lesions the diverse system retains every task and needs no repair, while the overlapping system retains 0.64 and needs 3.77 gates of repair, identical to a system with no reserve. The support-aware estimator is the only one that distinguishes them, 1.80 against 0.00. A reserve that rests on the same support as the primary is a count of alternatives and not a source of resilience.
+
+Fourth, alternatives help only when they are used. The unrecruited system has the same structure as the diverse reserve system, and every structural estimator takes the same value in both, with $\Ahash=44.80$, $D=3.00$, and $D_{\mathrm{sup}}=1.80$. Its random-lesion retention is 0.60, against 0.96, and its type-lesion retention is 0.64, against 1.00. No estimator computed from structure alone can detect the difference. Recovery coherence estimated from single-gate lesions registers it weakly, 0.94 against 1.00, and the random-lesion and type-lesion interventions register it fully. The availability of an alternative is a structural fact and its recruitment is a behavioral one, and only intervention distinguishes them.
+
+Fifth, the controls separate organization from accumulation. The random circuit has a larger description length and a larger hashed cost than any of the working systems of matching size, 225.12 bytes and 49.35, and retains no task. A greater hashed cost is not a greater capacity. The disconnected system has the same structure as the diverse reserve system and retains no task, and its propagation coherence is 0.97, indistinguishable from the working systems, while its recovery coherence is 0.00. Propagation containment is a property that inert structure possesses at no cost.
+
+Sixth, the two candidate scalars do not track the outcomes. Among the eight working systems $E_1$ ranges only from 0.20 to 0.49 and is highest for private copies, a system whose repair cost of 13.40 is tied for the largest of the eight, while it assigns the diverse reserve systems, which retain every task under whole-type lesions and 0.96 of tasks under random lesions, 0.25 and 0.24, about half of that. The geometric-mean form $E_{1/3}$ ranks the four systems with reserves highest, 6.61 to 7.89, but it assigns 7.42 to the unrecruited system, which retains no more under either family of lesions than systems without reserves. Because the denominators discount reuse and degeneracy, a scalar of this form moves in a direction that depends on which factor changes and does not follow capacity.
+
+\subsection{Population}
+
+Table~\ref{tab:cv} reports the held-out coefficient of determination of linear models for three outcomes in the first population of 1500 systems, under random folds, as the mean of twenty repetitions. Size, description length, and depth together explain at most 0.18 of the variance of any outcome, 0.10 for random-lesion retention, 0.18 for type-lesion retention, and 0.05 for repair cost. The hashed construction cost alone does no better, and the scalar discounts are poor, 0.16 and 0.01 for $E_1$ and 0.01 and 0.07 for $E_{1/3}$ on random-lesion and type-lesion retention, with repair cost essentially unexplained by either.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Predictors & Random & Type & Repair \\
+\midrule
+Size $N$ & 0.103 & 0.027 & 0.020 \\
+$N$, $Z$, $L$ & 0.101 & 0.183 & 0.045 \\
+Hashed cost $\Ahash$ & 0.030 & 0.179 & 0.029 \\
+Scalar $E_1$ & 0.162 & 0.010 & 0.030 \\
+Scalar $E_{1/3}$ & 0.006 & 0.071 & $-0.003$ \\
+Recovery coherence $C_{\mathrm{rec}}$ alone & 0.393 & 0.047 & $-0.002$ \\
+$N$, $Z$, $L$, propagation coherence & 0.154 & 0.200 & 0.104 \\
+$N$, $Z$, $L$, $R$, $D$, $D_{\mathrm{sup}}$ & 0.113 & 0.505 & 0.607 \\
+$N$, $Z$, $L$, $R$, $D$, $C_{\mathrm{rec}}$ & 0.449 & 0.232 & 0.430 \\
+$N$, $Z$, $L$, $R$, $D$, $D_{\mathrm{sup}}$, $C_{\mathrm{rec}}$ & 0.450 & 0.520 & 0.617 \\
+\bottomrule
+\end{tabular}
+\caption{Held-out coefficient of determination for linear models of three outcomes, from five-fold cross-validation repeated twenty times on 1500 generated systems. Random and Type are task retention after random-lesion and type-lesion interventions, and Repair is the cost of restoring all tasks after a type lesion.}
+\label{tab:cv}
+\end{table}
+
+Adding structure-aware estimators changes the picture, and the pattern shows which estimator serves which outcome. A structural profile with the reuse and the two degeneracy estimators raises type-lesion retention to 0.51 and repair cost to 0.61 without any intervention data, and it does little for random-lesion retention, 0.11. Recovery coherence estimated from single-gate lesions explains 0.39 of random-lesion retention by itself and 0.45 with the other estimators, and it explains almost nothing of the type-lesion outcomes by itself, 0.05 and 0.00. The estimator fitted to one intervention family predicts outcomes under a similar family and not under a dissimilar one, which is the population counterpart of the canonical finding that a measurement is informative only about interventions that resemble it. Propagation coherence adds little to the baselines, 0.15, 0.20, and 0.10. Among rank correlations, reuse is the strongest single predictor of repair cost, $-0.60$, while compressed description length has a correlation of $0.03$ with it. The support-aware degeneracy estimator correlates $0.58$ with type-lesion retention and recovery coherence correlates $0.85$ with random-lesion retention.
+
+The recruitment split repeats the canonical finding at scale. Among the 753 systems whose mean reachable implementation count exceeds 1.5 and in which recruitment is enabled, the rank correlation of $D_{\mathrm{sup}}$ with type-lesion retention is $0.92$ and that of the plain count $D$ is $0.29$. Among the 317 such systems without recruitment the correlations fall to $0.03$ and $0.11$. The count of alternatives misleads in both cases, the support-aware count is excellent when alternatives are used, and neither carries information when they are not.
+
+Table~\ref{tab:cvci} reports the same models with uncertainty and under stricter validation. The advantage of the profile model over the baseline model is between 0.34 and 0.57 in held-out variance under random folds, between 0.34 and 0.62 when whole design configurations are withheld, and between 0.36 and 0.52 when a family of motif functions is withheld, and every interval for the difference excludes zero. Absolute values fall under withholding of configurations, to 0.17, 0.30, and 0.48 for the profile model, and the baseline models become worse than predicting the mean, with values from $-0.19$ to $-0.03$, which indicates that the linear relation between size or description length and the outcomes does not carry across designs. Withholding a function family gives 0.41, 0.38, and 0.43 for the profile model, a small loss for random-lesion retention and a loss of 0.14 and 0.19 for type-lesion retention and repair cost, so the advantage does not depend on the particular functions seen in training although the absolute level falls. Both comparisons concern linear models fitted to these particular predictors. They show that the structural predictors carry information about the outcomes that the three representation-level predictors do not, within this generator. They do not bound how much information size and description length carry in general, since a nonlinear model of those predictors, or other representation-level statistics, was not tried.
+
+The two lesion semantics give nearly the same outcomes. Over the 1500 systems, mean random-lesion retention is 0.8165 under the structural semantics and 0.8175 under the behavioral semantics, a difference within the sampling noise of the 60 random draws, since the two analyses use separate random streams. Mean type-lesion retention is 0.6963 and mean repair cost is 7.844 under both. Masked faults are therefore rare in this generator, and the profile advantage under random folds is unchanged to two decimals under the behavioral semantics, 0.35, 0.34, and 0.57. This is a property of small expression trees. A generator whose circuits contain redundant gates would separate the semantics, and the structural estimators would then have to be assessed against the behavioral outcome.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Predictors & Random & Type & Repair \\
+\midrule
+\multicolumn{4}{l}{\emph{Random folds}}\\
+$N$, $Z$, $L$ & 0.10 [0.07, 0.13] & 0.18 [0.15, 0.21] & 0.05 [0.02, 0.07] \\
+Scalar $E_1$ & 0.16 [0.13, 0.19] & 0.01 [0.00, 0.02] & 0.03 [0.01, 0.05] \\
+Profile with $R$, $D$, $D_{\mathrm{sup}}$, $C_{\mathrm{rec}}$ & 0.45 [0.41, 0.49] & 0.52 [0.47, 0.57] & 0.62 [0.59, 0.64] \\
+Profile minus $N$, $Z$, $L$ & 0.35 [0.31, 0.39] & 0.34 [0.28, 0.38] & 0.57 [0.54, 0.61] \\
+\addlinespace
+\multicolumn{4}{l}{\emph{Withheld design configurations}}\\
+$N$, $Z$, $L$ & -0.19 [-0.24, -0.15] & -0.03 [-0.07, -0.00] & -0.14 [-0.19, -0.11] \\
+Scalar $E_1$ & 0.00 [-0.03, 0.03] & -0.22 [-0.24, -0.20] & -0.12 [-0.15, -0.10] \\
+Profile with $R$, $D$, $D_{\mathrm{sup}}$, $C_{\mathrm{rec}}$ & 0.17 [0.11, 0.22] & 0.30 [0.23, 0.36] & 0.48 [0.44, 0.52] \\
+Profile minus $N$, $Z$, $L$ & 0.36 [0.31, 0.41] & 0.34 [0.27, 0.40] & 0.62 [0.58, 0.67] \\
+\addlinespace
+\multicolumn{4}{l}{\emph{Withheld function family}}\\
+$N$, $Z$, $L$ & 0.03 [-0.00, 0.06] & 0.02 [-0.03, 0.06] & -0.09 [-0.12, -0.06] \\
+Scalar $E_1$ & 0.11 [0.08, 0.14] & -0.08 [-0.10, -0.06] & -0.09 [-0.12, -0.07] \\
+Profile with $R$, $D$, $D_{\mathrm{sup}}$, $C_{\mathrm{rec}}$ & 0.41 [0.37, 0.44] & 0.38 [0.33, 0.43] & 0.43 [0.40, 0.46] \\
+Profile minus $N$, $Z$, $L$ & 0.38 [0.34, 0.42] & 0.36 [0.32, 0.40] & 0.52 [0.48, 0.56] \\
+\bottomrule
+\end{tabular}
+\caption{Held-out coefficient of determination with 95 percent bootstrap intervals over systems, under three validation schemes. Random and Type are task retention after random-lesion and type-lesion interventions, and Repair is the cost of restoring all tasks after a type lesion. The last row of each block is the paired difference between the profile model and the model with size, description length, and depth.}
+\label{tab:cvci}
+\end{table}
+
+Two estimators cannot be evaluated in this testbed. Parallelism equals gate count divided by a depth that varies little, and its rank correlation with gate count is $0.99$. Propagation coherence has a rank correlation of $0.995$ with gate count, since a local lesion affects a fixed number of gates in a larger system. Description length and hashed construction cost have a rank correlation of $0.83$ with each other, and gate count and hashed construction cost $0.56$. The testbed therefore says little about parallelism and about propagation as a coherence criterion beyond what the controls already show, and it confirms that hashed construction cost and description length track one another closely.
+
+\section{Interpretation and Limits}
+
+The results support a narrow reading of the structural compression hypothesis. In a domain where the mechanisms are known, linear models that use a profile recording how components are shared, how many independent alternatives exist, and how the system recovers explain outcomes under damage that linear models of size and compressed description length leave largely unexplained, and the profile is informative about an outcome only when the estimator and the intervention are matched to the vulnerability that matters. Sharing lowers the cost of recovery without lowering construction cost. Redundancy protects against independent failure and degeneracy protects against common failure, but only when the alternatives rest on different support and are recruited. A scalar that discounts construction cost by these factors reverses direction depending on which factor moves, and should be treated as a burden statistic and not as a measure of capacity.
+
+The results do not support more, and the reasons are structural. Masked faults were rare, and failure detection is an oracle in both lesion semantics, so recruitment is free of the cost of discovering damage that a real system would pay. The estimators and the outcomes arise from the same generator, and the support-aware estimator was defined with whole-type lesions in view, so the high held-out values for type-lesion retention and repair cost show that the estimator detects what it was built to detect and not that it generalizes to unanticipated vulnerabilities. The models are linear, the largest value is 0.62, and recruitment interacts with the structural estimators in ways a linear model cannot represent. The boundary places the combination of motif outputs outside the system, so the testbed contains no transfer to new tasks, and any claim that reuse supports transfer is untested here. It contains no learning: no system modifies its own organization in response to experience, and a claim that structural compression improves a system's later capacity to learn or to repair itself requires a comparison of later learning curves or later repair costs between an adapting system and a matched system whose updates are disabled, under equal resources. The natural extension is a testbed in which damaged shared instances are rebuilt and in which the cost of a second loss is compared across systems with different histories. That experiment would test the hypothesis that compression can improve the system's own subsequent compression, which is stated here as a conjecture and is not a consequence of any definition above.
+
+Several broader applications have been suggested for structural measures of this kind, including the early identification of agency in artificial systems, the search for cognition in unconventional substrates, and the search for extraterrestrial intelligence by structural signatures. None of these is supported by what is shown here. A static artifact may record the activity of a producer without being an adaptive agent. The finding that estimators must be matched to interventions bears directly on such applications, since a protocol that omits the relevant intervention will report structure that has no functional consequence, as the disconnected system does. Relations to consciousness are not addressed, and no claim is made that a structural profile is necessary or sufficient for experience. A universal ordering of organisms by such a profile is not a validation target, because particular capacities can reverse across tasks and ecological conditions, and comparison across substrates requires calibration of granularity, resources, task access, and uncertainty before it can be meaningful.
+
+\section{Conclusion}
+
+A construction cost with free reuse is a compression measure and cannot, by itself, carry a theory of intelligence. What survives the objection is a more modest and more testable thesis: organization that is shared, independent, recruited, and cheap to rebuild is a property of how a system is built and exercised, and it can be estimated, falsified, and compared against what size and description length already provide. In a controlled family of generated systems it explains outcomes that those baselines do not, it fails where the estimator does not match the intervention, and it fails entirely where alternatives exist but are not used. The measurement discipline that follows is to report a profile and not a scalar, to state the protocol under which each quantity was estimated, to include interventions that cover the vulnerabilities of interest, and to treat a structural estimate as a forecast of behavior that must be checked against behavior.
+
+\appendix
+\section{Formal Results}
+
+\begin{proposition}[Existence of a construction minimum]
+If a target has at least one finite admissible construction and charged operation counts are nonnegative integers, its minimum construction cost exists.
+\end{proposition}
+\begin{proof}
+The attainable counts form a nonempty subset of the nonnegative integers, which has a least element, and that element is attained by an admissible history. Uniqueness of a minimizing history does not follow, and a local contraction procedure need not find the global minimum.
+\end{proof}
+
+\begin{proposition}[Conditional monotonicity]
+If every admissible construction of $y$ contains an extractable admissible construction of $x$ of no greater charged cost, then $A(x)\le A(y)$.
+\end{proposition}
+\begin{proof}
+Apply the extraction to a minimum construction of $y$. The extracted construction of $x$ costs at most $A(y)$, and minimizing over constructions of $x$ can only lower that cost.
+\end{proof}
+Extending one realized history does not supply the hypothesis. Let a grammar contain a primitive producing $y$ directly, a two-step route to $x$, and an operation converting $x$ into $y$. One history constructs $y$ by extending the two-step history of $x$, yet $A(y)=0<A(x)=2$ when primitives carry no charge. A statement about one history cannot establish a bound over all histories.
+
+\begin{proposition}[Bounds and sensitivities]
+For the domains stated before Equation~\eqref{eq:family}, $0\le E_\eta\le AC\le A$, and $E_\eta>0$ exactly when $A>0$ and $C>0$. In the positive domain the logarithmic sensitivities of $E_\eta$ equal $1$ for $A$ and $C$ and $-\eta$ for each of $R$, $P$, and $D$.
+\end{proposition}
+\begin{proof}
+Since $R,P,D\ge1$, the denominator is at least one, and $0\le C\le 1$ gives the bounds. Taking logarithms, $\log E_\eta=\log A+\log C-\eta(\log R+\log P+\log D)$, and differentiation gives the sensitivities.
+\end{proof}
+
+\begin{proposition}[Non-identifiability of the factors]
+For fixed $A$, $C$, and $\eta$, any two triples $(R,P,D)$ with equal product yield equal $E_\eta$, so the scalar cannot identify the three factors separately.
+\end{proposition}
+\begin{proof}
+Substitution into Equation~\eqref{eq:family} shows that $E_\eta$ depends on the triple only through its product. The triples $(4,1,1)$ and $(1,2,2)$ have product four and give equal values despite different profiles.
+\end{proof}
+
+\begin{proposition}[No balance maximization]
+For fixed positive $A$ and $C$, $E_\eta$ is constant on any set of triples with fixed product. On the set of positive triples with fixed sum $R+P+D=\sigma$, equality of the three factors maximizes their product and therefore minimizes $E_\eta$ whenever that equality is feasible.
+\end{proposition}
+\begin{proof}
+The first assertion follows from non-identifiability. For the second, the arithmetic and geometric mean inequality gives $RPD\le(\sigma/3)^3$ with equality at $R=P=D=\sigma/3$. The product appears with a negative exponent, so the index is smallest there.
+\end{proof}
+A geometric mean therefore does not enforce balance among the factors or remove compensation between them. A bottleneck statistic, such as the minimum of calibrated affordances, imposes a different aggregation assumption that would need separate motivation.
+
+\begin{proposition}[Duplication ratio]
+Let duplication change $A$, $C$, $R$, $P$, and $D$ by positive ratios $a$, $c$, $r$, $p$, and $d$. Then $E_\eta(y)/E_\eta(x)=ac/(rpd)^\eta$, and the index is invariant exactly when $ac=(rpd)^\eta$.
+\end{proposition}
+\begin{proof}
+Divide the two expressions given by Equation~\eqref{eq:family}. If construction cost and coherence are unchanged while reuse increases alone, the index decreases.
+\end{proof}
+
+\begin{proposition}[A feasible preservation bound]
+Suppose a finite candidate set of transformations contains a zero-distortion transformation $T_0$, and a nonnegative regularizer $F$ satisfies $F(T_0)=B$. For $\lambda\ge0$, any minimizer $T^*$ of $\mathcal D(T)+\lambda F(T)$ satisfies $\mathcal D(T^*)\le\lambda B$.
+\end{proposition}
+\begin{proof}
+Optimality gives $\mathcal D(T^*)+\lambda F(T^*)\le\mathcal D(T_0)+\lambda F(T_0)=\lambda B$. Nonnegativity of $F$ yields the bound. Low distortion therefore requires a quantitative condition on $\lambda B$ and does not follow from the presence of a divergence term.
+\end{proof}
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{abrahao2024} F.~S. Abrahão, S.~Hernández-Orozco, N.~A. Kiani, J.~Tegnér, and H.~Zenil. Assembly Theory Is an Approximation to Algorithmic Complexity Based on LZ Compression That Does Not Explain Selection or Evolution. Preprint, arXiv:2403.06629, 2024.
+
+\bibitem{edelman2001} G.~M. Edelman and J.~A. Gally. Degeneracy and Complexity in Biological Systems. \emph{Proceedings of the National Academy of Sciences}, 98(24):13763--13768, 2001. doi:10.1073/pnas.231499798.
+
+\bibitem{hazen2024} R.~M. Hazen, P.~C. Burns, H.~J. Cleaves, R.~T. Downs, S.~V. Krivovichev, and M.~L. Wong. Molecular Assembly Indices of Mineral Heteropolyanions: Some Abiotic Molecules Are as Complex as Large Biomolecules. \emph{Journal of the Royal Society Interface}, 21(211):20230632, 2024. doi:10.1098/rsif.2023.0632.
+
+\bibitem{jaeger2024} J.~Jaeger. Assembly Theory: What It Does and What It Does Not Do. \emph{Journal of Molecular Evolution}, 92:87--92, 2024. doi:10.1007/s00239-024-10163-2.
+
+\bibitem{levin2022} M.~Levin. Technological Approach to Mind Everywhere: An Experimentally-Grounded Framework for Understanding Diverse Bodies and Minds. \emph{Frontiers in Systems Neuroscience}, 16:768201, 2022. doi:10.3389/fnsys.2022.768201.
+
+\bibitem{li2019} M.~Li and P.~Vitányi. \emph{An Introduction to Kolmogorov Complexity and Its Applications}. Fourth edition. Springer, 2019.
+
+\bibitem{ma2022} Y.~Ma, D.~Tsao, and H.-Y. Shum. On the Principles of Parsimony and Self-Consistency for the Emergence of Intelligence. \emph{Frontiers of Information Technology and Electronic Engineering}, 2022. doi:10.1631/FITEE.2200297.
+
+\bibitem{sharma2023} A.~Sharma, D.~Czégel, M.~Lachmann, C.~P. Kempes, S.~I. Walker, and L.~Cronin. Assembly Theory Explains and Quantifies Selection and Evolution. \emph{Nature}, 622:321--328, 2023. doi:10.1038/s41586-023-06600-9.
+
+\bibitem{uthamacumaran2024} A.~Uthamacumaran, F.~S. Abrahão, N.~A. Kiani, and H.~Zenil. On the Salient Limitations of the Methods of Assembly Theory and Their Classification of Molecular Biosignatures. \emph{npj Systems Biology and Applications}, 2024. doi:10.1038/s41540-024-00403-y.
+
+\bibitem{walker2024} S.~I. Walker, C.~Mathis, S.~Marshall, and L.~Cronin. Experimentally Measured Assembly Indices Are Required to Determine the Threshold for Life. \emph{Journal of the Royal Society Interface}, 2024. Preprint, arXiv:2406.06826.
+
+\bibitem{ziv1977} J.~Ziv and A.~Lempel. A Universal Algorithm for Sequential Data Compression. \emph{IEEE Transactions on Information Theory}, 23(3):337--343, 1977.
+
+\end{thebibliography}
+\end{document}
